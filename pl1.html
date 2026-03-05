@@ -1,0 +1,338 @@
+<html>
+<head>
+    <title>Туристическое агентство | О нас</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            background-image: url("IMG_20260202_132402_128.jpg");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+        
+        header {
+            position: fixed;    
+            top: 0;             
+            left: 0;            
+            width: 100%;        
+            z-index: 1000;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            border-radius: 0 0 20px 20px; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        nav a:hover {
+            color: #3498db;
+        }
+        
+        .content {
+            max-width: 1200px;
+            margin: 100px auto 30px auto;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 30px 0 15px 0;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .founder-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .founder-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #3498db;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        .founder-quote {
+            font-style: italic;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+        
+        .founder-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+        }
+        
+     
+        .mini-gallery {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+        
+        .gallery-item {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            max-width: 200px;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+        }
+        
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #3498db;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+
+        .team-photo {
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .team-photo img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .photo-credit {
+            background: #2c3e50;
+            color: white;
+            padding: 8px 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+    
+        @media (max-width: 768px) {
+            .founder-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mini-gallery {
+                flex-wrap: wrap;
+            }
+            
+            .gallery-item {
+                min-width: 150px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">Туристическое агентство</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="pl1.html">О нас</a></li>
+                    <li><a href="pl2.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="content">
+        <h1>О нас</h1>
+        
+       >
+        <div class="team-photo">
+            
+            <img src="2400x1200.jpg" alt="Команда агентства">
+            <div class="photo-credit">Основатели и ведущие специалисты агентства</div>
+        </div>
+        
+        <p>Основанное в 2023 году, наше агентство стало мостом между смелыми мечтателями и передовыми технологиями частной космонавтики. Мы верим, что возможность увидеть Землю со стороны, испытать невесомость и прикоснуться к безмолвию Вселенной должна быть доступна каждому, кто к этому стремится.</p>
+        
+        <p>Наша философия проста: безопасность, доступность и незабываемые впечатления. Мы тщательно отбираем партнеров — только лидеров отрасли с безупречной репутацией, таких как SpaceX, Blue Origin, Axiom Space и других. Каждая программа проходит многоуровневую проверку на соответствие высочайшим стандартам.</p>
+        
+        <div class="founder-card">
+            
+            <img class="founder-photo" src="1.webp" alt="Основатель агентства">
+            <div>
+                <div class="founder-quote">"Космос больше не место для избранных. Наша миссия — сделать так, чтобы каждый, кто мечтает о звездах, мог до них дотянуться."</div>
+                <div class="founder-name">— Андрей Бурим, основатель</div>
+            </div>
+        </div>
+        
+        <h2>Наша команда — это уникальный синтез опыта:</h2>
+        
+        <ul>
+            <li>Бывшие астронавты и сотрудники космических агентств, которые знают о полетах все.</li>
+            <li>Эксперты по логистике и гостеприимству, превращающие сложную экспедицию в комфортное приключение.</li>
+            <li>Медики и инструкторы, которые подготовят вас физически и морально к самому важному путешествию в вашей жизни.</li>
+        </ul>
+        
+        <p>Мы сопровождаем вас на каждом этапе: от первой консультации до возвращения домой и осмысления этого опыта. Ваше путешествие — это наша общая миссия.</p>
+        
+       
+        <div class="mini-gallery">
+            <div class="gallery-item">
+               
+                <img src="загруженное.jpg" alt="Тренировки">
+                <div class="gallery-caption">Центр подготовки</div>
+            </div>
+            <div class="gallery-item">
+           
+                <img src="5032008_original.jpg" alt="Симулятор полета">
+                <div class="gallery-caption">Симулятор невесомости</div>
+            </div>
+            <div class="gallery-item">
+                
+                <img src="c87f93000e071c403b22bdef257c4508.jpg" alt="Скафандры">
+                <div class="gallery-caption">Примерка скафандров</div>
+            </div>
+        </div>
+        
+        <h2>Ключевая миссия:</h2>
+        <p>Мы открываем дверь в космос не для избранных, а для всех, чье сердце бьется чаще при виде звездного неба.</p>
+        
+    
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">23</div>
+                <div class="stat-label">Успешных полета</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">156</div>
+                <div class="stat-label">Счастливых туристов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Партнеров в космосе</div>
+            </div>
+        </div>
+        
+    
+        <div style="text-align: center; margin-top: 20px;">
+            <img src="49354f9029d69b3905a180e1f4125f35.jpg" alt="Баннер" style="max-width: 100%; border-radius: 10px;">
+        </div>
+    </div>
+</body>
+</html>
